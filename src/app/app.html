@@ -1,0 +1,111 @@
+<div class="app-container">
+  <!-- Notch / Dynamic Island -->
+  <div
+    class="notch"
+    [class.active]="timer.status() === 'running'"
+    [class.completed]="timer.status() === 'completed'"
+    (click)="onNotchClick()"
+    (dblclick)="onNotchDoubleClick()"
+  >
+    <div class="notch-indicator"></div>
+    @if (timer.status() === 'running') {
+      <span class="notch-time">{{ timer.formattedTime() }}</span>
+    } @else {
+      <span class="notch-label">{{ timer.modeLabel() }}</span>
+    }
+  </div>
+
+  <!-- Timer Circle -->
+  <div class="timer-section">
+    <div class="timer-circle">
+      <svg viewBox="0 0 280 280" class="timer-svg">
+        <circle
+          cx="140"
+          cy="140"
+          r="125"
+          class="timer-bg"
+        />
+        <circle
+          cx="140"
+          cy="140"
+          r="125"
+          class="timer-progress"
+          [style.stroke]="timer.accentColor()"
+          [style.stroke-dasharray]="785"
+          [style.stroke-dashoffset]="785 - (785 * timer.progress()) / 100"
+        />
+      </svg>
+      <div class="timer-display">
+        <span class="timer-time">{{ timer.formattedTime() }}</span>
+        <span class="timer-mode">{{ timer.modeLabel() }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interval Selector -->
+  <div class="interval-selector">
+    @for (interval of intervals; track interval.mode) {
+      <button
+        class="interval-pill"
+        [class.selected]="timer.mode() === interval.mode"
+        [style.--accent]="interval.mode === 'pomodoro' ? 'var(--accent-red)' : interval.mode === 'shortBreak' ? 'var(--accent-orange)' : 'var(--accent-green)'"
+        (click)="onIntervalClick(interval.mode)"
+      >
+        <span class="interval-icon">
+          @switch (interval.mode) {
+            @case ('pomodoro') { 🍅 }
+            @case ('shortBreak') { ⚡ }
+            @case ('longBreak') { 🌿 }
+          }
+        </span>
+        <span class="interval-time">{{ interval.time }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    @if (timer.status() !== 'idle') {
+      <button class="btn btn-secondary" (click)="onResetClick()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    }
+    <button
+      class="btn btn-primary"
+      [style.background]="timer.accentColor()"
+      (click)="onStartClick()"
+    >
+      @if (timer.status() === 'running') {
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="4" width="4" height="16"/>
+          <rect x="14" y="4" width="4" height="16"/>
+        </svg>
+        <span>Pausar</span>
+      } @else {
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>{{ timer.status() === 'completed' ? 'Reiniciar' : 'Iniciar' }}</span>
+      }
+    </button>
+    <button class="btn btn-secondary" (click)="timer.skip()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 4 15 12 5 20 5 4"/>
+        <line x1="19" y1="5" x2="19" y2="19"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Progress Dots -->
+  <div class="progress-section">
+    <span class="progress-label">Sessions</span>
+    <div class="progress-dots">
+      @for (dot of getDots(); track $index) {
+        <span class="dot" [class.filled]="dot"></span>
+      }
+    </div>
+  </div>
+</div>

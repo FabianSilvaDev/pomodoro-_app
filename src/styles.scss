@@ -1,0 +1,51 @@
+:root {
+  --bg-primary: #0D0D0F;
+  --bg-secondary: #1C1C1E;
+  --bg-tertiary: #2C2C2E;
+  --accent-red: #FF6B6B;
+  --accent-orange: #FFB347;
+  --accent-green: #77DD77;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --notch-bg: rgba(28, 28, 30, 0.85);
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 300ms ease-out;
+  --transition-slow: 500ms ease-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+::selection {
+  background-color: var(--accent-red);
+  color: var(--text-primary);
+}
