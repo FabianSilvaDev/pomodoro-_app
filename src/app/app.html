@@ -3,12 +3,13 @@
   <div
     class="notch"
     [class.active]="timer.status() === 'running'"
+    [class.paused]="timer.status() === 'paused'"
     [class.completed]="timer.status() === 'completed'"
     (click)="onNotchClick()"
     (dblclick)="onNotchDoubleClick()"
   >
     <div class="notch-indicator"></div>
-    @if (timer.status() === 'running') {
+    @if (timer.status() === 'running' || timer.status() === 'paused') {
       <span class="notch-time">{{ timer.formattedTime() }}</span>
     } @else {
       <span class="notch-label">{{ timer.modeLabel() }}</span>

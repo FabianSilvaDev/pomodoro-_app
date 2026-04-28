@@ -1,0 +1,180 @@
+<!-- <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notch</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background: transparent;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+    }
+
+    .draggable {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      -webkit-app-region: drag;
+      cursor: grab;
+    }
+
+    .draggable:active {
+      cursor: grabbing;
+    }
+
+    .notch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 20px;
+      min-width: 140px;
+      height: 38px;
+      background: rgba(30, 30, 30, 0.95);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      -webkit-app-region: no-drag;
+    }
+
+    .notch:hover {
+      background: rgba(50, 50, 52, 0.98);
+    }
+
+    .notch.active {
+      background: rgba(255, 107, 107, 0.3);
+      border-color: rgba(255, 107, 107, 0.5);
+    }
+
+    .notch.paused {
+      background: rgba(255, 193, 7, 0.3);
+      border-color: rgba(255, 193, 7, 0.5);
+    }
+
+    .notch.completed {
+      background: rgba(119, 221, 119, 0.3);
+      border-color: rgba(119, 221, 119, 0.5);
+    }
+
+    .notch-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .notch.active .notch-indicator {
+      background: #FF6B6B;
+    }
+
+    .notch.paused .notch-indicator {
+      background: #FFC107;
+    }
+
+    .notch.completed .notch-indicator {
+      background: #77DD77;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .notch-time {
+      font-family: 'SF Mono', ui-monospace, monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    .notch-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="draggable">
+    <div class="notch" id="notch">
+      <div class="notch-indicator"></div>
+      <span class="notch-label" id="notch-content">Pomodoro</span>
+    </div>
+  </div>
+
+  <script>
+    const notch = document.getElementById('notch');
+    const content = document.getElementById('notch-content');
+
+    let currentStatus = 'idle';
+    let currentTime = '25:00';
+    let currentLabel = 'Pomodoro';
+
+    function updateUI() {
+      notch.className = 'notch';
+      if (currentStatus === 'running') {
+        notch.classList.add('active');
+        content.className = 'notch-time';
+        content.textContent = currentTime;
+      } else if (currentStatus === 'paused') {
+        notch.classList.add('paused');
+        content.className = 'notch-time';
+        content.textContent = currentTime;
+      } else if (currentStatus === 'completed') {
+        notch.classList.add('completed');
+        content.className = 'notch-time';
+        content.textContent = currentTime;
+      } else {
+        content.className = 'notch-label';
+        content.textContent = currentLabel;
+      }
+    }
+
+    // Listen for timer state updates via IPC
+    if (window.electronAPI) {
+      window.electronAPI.onTimerState((state) => {
+        currentStatus = state.status || 'idle';
+        currentTime = state.formattedTime || '25:00';
+        currentLabel = state.modeLabel || 'Pomodoro';
+        updateUI();
+      });
+    }
+
+    // Click on notch to toggle
+    notch.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log('Notch clicked, current status:', currentStatus);
+      if (window.electronAPI) {
+        if (currentStatus === 'running') {
+          window.electronAPI.sendToMain('pause');
+          console.log('Sent pause action');
+        } else {
+          window.electronAPI.sendToMain('start');
+          console.log('Sent start action');
+        }
+      }
+    });
+
+    console.log('Notch component loaded');
+  </script>
+</body>
+</html> -->

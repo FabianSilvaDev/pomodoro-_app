@@ -46,6 +46,12 @@
     box-shadow: 0 0 20px rgba(255, 107, 107, 0.2);
   }
 
+  &.paused {
+    background: rgba(255, 193, 7, 0.15);
+    border-color: rgba(255, 193, 7, 0.3);
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.2);
+  }
+
   &.completed {
     background: rgba(119, 221, 119, 0.15);
     border-color: rgba(119, 221, 119, 0.3);
@@ -68,6 +74,11 @@
   .active & {
     background: var(--accent-red);
     box-shadow: 0 0 8px var(--accent-red);
+  }
+
+  .paused & {
+    background: #FFC107;
+    box-shadow: 0 0 8px #FFC107;
   }
 
   .completed & {

@@ -62,10 +62,24 @@ export class TimerService {
     this.status.set('idle');
   }
 
+  private saveState(): void {
+    try {
+      const state = {
+        status: this.status(),
+        formattedTime: this.formattedTime(),
+        modeLabel: this.modeLabel()
+      };
+      localStorage.setItem('timerState', JSON.stringify(state));
+    } catch (e) {
+      console.warn('Could not save timer state');
+    }
+  }
+
   start(): void {
     if (this.status() === 'running') return;
 
     this.status.set('running');
+    this.saveState();
 
     this.intervalId = setInterval(() => {
       const current = this.timeRemaining();
@@ -73,6 +87,7 @@ export class TimerService {
         this.complete();
       } else {
         this.timeRemaining.set(current - 1);
+        this.saveState();
       }
     }, 1000);
   }
@@ -85,6 +100,7 @@ export class TimerService {
       this.intervalId = null;
     }
     this.status.set('paused');
+    this.saveState();
   }
 
   reset(): void {
@@ -94,6 +110,7 @@ export class TimerService {
     }
     this.timeRemaining.set(this.getTotalTime(this.mode()));
     this.status.set('idle');
+    this.saveState();
   }
 
   toggle(): void {
@@ -116,6 +133,7 @@ export class TimerService {
 
     this.status.set('completed');
     this.timeRemaining.set(0);
+    this.saveState();
     this.playNotificationSound();
   }
 
@@ -132,6 +150,14 @@ export class TimerService {
       setTimeout(() => audioContext.close(), 1000);
     } catch (e) {
       console.warn('Audio notification failed:', e);
+    }
+
+    // Show native notification (works even when app is minimized)
+    if (typeof window !== 'undefined' && (window as any).electronAPI) {
+      (window as any).electronAPI.showNotification(
+        'Pomodoro Timer',
+        `${this.modeLabel()} completado!`
+      );
     }
   }
 
